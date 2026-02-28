@@ -4,11 +4,27 @@
 # name of the character.
 
 define m = Character("Me", color="#c8ffc8")
-define e = Character("Eileen", color="#c8c8ff")
+define y = Character("Yaman", color="#c8c8ff")
+define b = Character("Baku", color="#ffc8c8")
+define js = Character("Josh", color="#ffc8c8")
+define jl = Character("Joel", color="#ffc8c8")
+define w = Character("Winston", color="#ffc8c8")
+
+# These variables define the skills the player has. 
+# They can be used to determine what choices the player has, and how the story unfolds.
+# These skills level up as the story progresses.
+
+default skill_points = 0
+
+default conversationalist = 0
+default genius = 0
+default deception = 0
+default judgement = 0
 
 # The game starts here.
 
-label start:
+
+label day_1:
 
     play music "audio/Above the Surface! - 01 Start(4).ogg"
 
@@ -23,58 +39,42 @@ label start:
 
     # These display lines of dialogue.
 
-    m "Why are you here? I thought I was alone."
-
-    m "I guess I was wrong."
-
     menu:
 
-        m "I hope you don't mind me asking, but do you want to play a game?"
+        "Access Free Time (SkillTree)"
 
-        "Play a game with Eileen.":
-
-            jump play_game
-
-        "Do not play a game with Eileen.":
-
-            jump do_not_play
-
-label play_game:
-
-    "Great! Let's play a game of hide and seek. I'll count to ten, and you hide. Ready?"
-
-    m "Ready."
-
-    e "One... Two... Three... Four... Five... Six... Seven... Eight... Nine... Ten! Ready or not, here I come!"
-    
-    "You hide behind the couch, trying to stay quiet. You can hear Eileen's footsteps as she searches for you."
-
-    "After a few moments, you hear her footsteps getting closer. You hold your breath, hoping she won't find you."
-    
-    "Suddenly, Eileen's footsteps stop right in front of you. You can feel her presence, but she doesn't seem to see you."
-    
-    "You wait for a moment, hoping she'll move on, but she just stands there. You can feel the tension building as you try to stay hidden."
-    
-    "Finally, after what feels like an eternity, Eileen starts moving again. You can hear her footsteps fading away as she continues her search."
-    
-    "You let out a sigh of relief, grateful that she didn't find you. You decide to stay hidden for a little while longer, enjoying the thrill of the game."
-    
-    "Eventually, you decide to come out of hiding and reveal yourself to Eileen. She looks surprised but happy to see you."
-    
-    e "Thanks for playing with me! That was fun, Eileen says with a smile."
-    
-    "You smile back, feeling happy that you were able to have a fun time with Eileen. You both decide to play another game, eager to spend more time together."
+        "Yes.":
+            $ skill_points += 2
+            jump free_time
         
-    return
-        
+        "No.":
+            scene black
+            with dissolve
 
-label do_not_play:
+label free_time:
 
-    e "Oh, I see. That's okay. Maybe we can play another time."
+    "You have {skill_points} skill points to spend. Which skill do you want to level up?"
 
-    scene black
-    with dissolve
+    menu:
+        "Conversationalist (Current: {conversationalist})" if skill_points > 0:
+            $ conversationalist += 1
+            $ skill_points -= 1
+            jump free_time
 
-    "You made the wrong choice..."
+        "Genius (Current: {genius})" if skill_points > 0:
+            $ genius += 1
+            $ skill_points -= 1
+            jump free_time
 
-    return
+        "Deception (Current: {deception})" if skill_points > 0:
+            $ deception += 1
+            $ skill_points -= 1
+            jump free_time  
+
+        "Judgement (Current: {judgement})" if skill_points > 0:
+            $ judgement += 1
+            $ skill_points -= 1
+            jump free_time
+
+
+return
