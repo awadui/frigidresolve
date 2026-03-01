@@ -49,7 +49,7 @@ label start:
 
 label day_1:
 
-    play music "audio/Above the Surface! - 01 Start(4).ogg"
+    play music "audio/Above the Surface! - 01 Start.ogg"
 
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
@@ -70,8 +70,8 @@ label day_1:
     
     "" "You get dressed and make your way to his car. His gaze is fixated on somewhere in the distance, and he only reacts to you once you smack his shoulder."
     
-    show Hal Base at left
-    
+    show hal base at left
+
     h "…ready to go?"
 
     scene bg car
@@ -95,28 +95,45 @@ label day_1:
     scene bg lecturehall
     with dissolve
 
-    "" "As the teacher rambles on about derivatives and quotients, you look to Hal sitting a couple desks away from you."
+    "As the teacher rambles on about derivatives and quotients, you look to Hal sitting a couple desks away from you."
     
-h "Hey [player_name], remember that time in Grade 5 when we met?"
-mc "I remember I cried at the front doorstep because I didn’t wanna go. What a time, we’ve changed so much…"
-h "My favorite part was seeing that dead bird rotting outside the window."
-"You take a pause and contemplate Hal’s thoughts, and you wonder if he really meant that.."
-h "Joking! Dude, you look pale as hell, did you think I was being serious?"
-mc "Must’ve thought about it a bit much, my bad.."
-"The bell rings as soon as you finish talking, and you both head to meeting room together."
+    show hal base at left
 
-"You reluctantly open the meeting room doors as Hal stands behind you."
-u "Hey guys, glad you could make it! I’m Yaman, the president of this team. And you are?"
-h "I’m Hal, and this is [player_name]. "
-y "Nice to meet you, [player_name] and Hal."
-"Yaman is interrupted by a clatter of brushes and a loud crashing noise that follows."
-u "Damn it, I suck at painting! What colors are we even using, anyway?"
-y "This is Joel, he’s… a member of the club. He’s very interesting..."
-jl "I can hear you, you know! And who are you two nobodies?"
-y "Ignore him, he’s like this to every new member. Let me show you around…!"
-"Yaman looks over and sees Hal sitting with Joel engaged in discussion."
-jl "I’m telling you, Blue is the best color for this!"
-h "Adding some deep blood red on the side would make it much more appealing."
+    h "Hey [player_name], remember that time in Grade 5 when we met?"
+    mc "I remember I cried at the front doorstep because I didn’t wanna go. What a time, we’ve changed so much…"
+    h "My favorite part was seeing that dead bird rotting outside the window."
+    "You take a pause and contemplate Hal’s thoughts, and you wonder if he really meant that.."
+    h "Joking! Dude, you look pale as hell, did you think I was being serious?"
+    mc "Must’ve thought about it a bit much, my bad.."
+    "The bell rings as soon as you finish talking, and you both head to meeting room together."
+
+
+    "You reluctantly open the meeting room doors as Hal stands behind you."
+
+    hide hal base
+
+    scene bg leclec 
+    with dissolve
+
+    play music "audio/Above the Surface! - 02 Second Day.ogg"
+
+    show 2 at right
+    u "Hey guys, glad you could make it! I’m Yaman, the president of this team. And you are?"
+    h "I’m Hal, and this is [player_name]. "
+    y "Nice to meet you, [player_name] and Hal."
+    "Yaman is interrupted by a clatter of brushes and a loud crashing noise that follows."
+    u "Damn it, I suck at painting! What colors are we even using, anyway?"
+
+    show 8 at left
+    y "This is Joel, he’s… a member of the club. He’s very interesting..."
+    jl "I can hear you, you know! And who are you two nobodies?"
+    y "Ignore him, he’s like this to every new member. Let me show you around…!"
+    "Yaman looks over and sees Hal sitting with Joel engaged in discussion."
+    show hal base at center
+    hide 2
+    
+    jl "I’m telling you, Blue is the best color for this!"
+    h "Adding some deep blood red on the side would make it much more appealing."
 
 menu:
     "Who do you side with?"
@@ -130,6 +147,7 @@ menu:
 label hal_chosen:
     mc "Hey, I think Hal’s right about a deep blood red. It fits a lot better."
     h "See, it’s two against one. "
+    "Gained Hal’s trust! +1 Conversationalist"
     $ conversationalist += 1
     $ skill_points += 1
     jump day_1_continued
@@ -137,19 +155,28 @@ label hal_chosen:
 label joel_chosen:
     mc "I think Joel’s right here, blue is a great addition."
     jl "See, someone who actually knows what they’re talking about!"
+    "Gained Joel's respect. +1 Judgement!"
     $ judgement += 1
     $ skill_points += 1
     jump day_1_continued
 
 label day_1_continued:
     "As you discuss, someone suddenly bursts through the door, startling everyone."
+    hide hal base
+    hide 8
+    
+    show baku happy at right
     u "Yo, am I late?? My bad guys, I thought I’d get here earlier."
+    
+    show 2 at left
     y "At least you’re in time for the role discussion.."
     b "Oh, new guys? ‘Sup, I’m Baku, I’m the co-pres of this team."
     y "Okay, as you guys know, *name* is on Design team and Hal is our Planner. Baku and Joel you already know, and…"
     "Yaman turns around and looks at a figure sitting in the background."
     mc "Who is that? I never noticed him when we came in, I kinda feel bad.."
     y "Winston! Get over here! We’re talking about roles now."
+    hide baku happy
+    show 5 at right
     w "What a waste, can this meeting be over already?"
     y "We have new members, and as the Technician it’s fairly important."
     w "Oh, hey guys…"
@@ -165,7 +192,11 @@ label day_1_continued:
         "Talk to Yaman":
             jump talk_yaman
 
+show bg lecturehall
+with fade
+
 label talk_hal:  
+    show hal base at left
     h "You ready for tomorrow?"
     mc "I guess so… it was so chaotic and all that talking made my head hurt."
     h "And who even was that dude at the end? Such a shut-in."
@@ -177,6 +208,7 @@ label talk_hal:
     jump day_2
 
 label talk_yaman:
+    show 2 at right
     y "Great work out there! You really handled those two nicely."
     mc "Thanks, it wasn’t much.."
     y "You’re seriously doing a ton for the team. Keep it up and I’ll replace Baku with you!"
@@ -189,6 +221,9 @@ label talk_yaman:
 
 label day_2:
 "Another bleak morning, you wake up and head to school with Hal like normal. "
+scene bg car
+with dissolve
+
 h "So, about Joel… He was an interesting guy, no?"
 mc "I guess, he was more of an annoyance than anything."
 "As you drive, you aren’t fully focused on the road. Maybe the exhaustion of yesterday.."
@@ -199,19 +234,12 @@ h "Wait, STOP!!"
 mc "Phew, close one…"
 "You completely forget about the conversation you had in the car as you head to school."
 mc "Hey, so about…"
-menu:
-    "What will you talk about?"
 
-    "Talk about the meeting yesterday":
-        jump talk_meeting
-    
-    "Talk about the test you took yesterday":
-        jump talk_test
 
-    mc "Hey, so what ideas have you come up with?"
-    h "Oh, you know. I heard that people wanted snow curling, so I recommended that."
-    mc "Wow, that’s great! I never thought people cared about that."
-As you continue talking, class ends and you head to today’s meeting
+mc "Hey, so what ideas have you come up with?"
+h "Oh, you know. I heard that people wanted snow curling, so I recommended that."
+mc "Wow, that’s great! I never thought people cared about that."
+"As you continue talking, class ends and you head to today’s meeting"
 
 
 label free_time:

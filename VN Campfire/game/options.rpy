@@ -150,7 +150,7 @@ define config.save_directory = "VNCampfire-1772286166"
 ##
 ## The icon displayed on the taskbar or dock.
 
-define config.window_icon = "gui/window_icon.png"
+define config.window_icon = "gui/snowflake.png"
 
 
 ## Build configuration #########################################################
