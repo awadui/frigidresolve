@@ -125,6 +125,7 @@ label day_1:
     u "Damn it, I suck at painting! What colors are we even using, anyway?"
 
     show 8 at left
+    
     y "This is Joel, he’s… a member of the club. He’s very interesting..."
     jl "I can hear you, you know! And who are you two nobodies?"
     y "Ignore him, he’s like this to every new member. Let me show you around…!"
